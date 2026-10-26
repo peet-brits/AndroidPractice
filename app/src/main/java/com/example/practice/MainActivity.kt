@@ -56,6 +56,9 @@ fun Demo(modifier: Modifier = Modifier) {
     //OverflowDemo(modifier)
     //LazyMindMapDemo(modifier)
     //LazyMindMapFlexibleRoot()
+
+    // gradle
+    //GradleDemo(modifier)
 }
 
 @Preview(showBackground = true)

@@ -17,6 +17,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.practice.ui.theme.PracticeTheme
 
+// Homework.
+
 @Composable
 fun ScrollEffectScreen(
     list: List<String>,

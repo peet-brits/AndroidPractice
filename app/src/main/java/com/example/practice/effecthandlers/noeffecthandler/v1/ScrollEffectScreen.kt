@@ -1,4 +1,4 @@
-package com.example.practice.effecthandlers.noeffecthandler
+package com.example.practice.effecthandlers.noeffecthandler.v1
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -17,7 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.practice.ui.theme.PracticeTheme
 
-// Homework.
+// Homework. First attempt.
 
 @Composable
 fun ScrollEffectScreen(

@@ -1,4 +1,4 @@
-package com.example.practice.effecthandlers.noeffecthandler
+package com.example.practice.effecthandlers.noeffecthandler.solution
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding

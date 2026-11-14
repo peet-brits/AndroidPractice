@@ -1,4 +1,4 @@
-package com.example.practice.effecthandlers.noeffecthandler
+package com.example.practice.effecthandlers.noeffecthandler.v1
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.SnackbarHostState

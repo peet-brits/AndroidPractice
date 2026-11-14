@@ -10,6 +10,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.practice.effecthandlers.noeffecthandler.ScrollEffectScreenDemo
 import com.example.practice.ui.theme.PracticeTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,8 +19,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PracticeTheme {
-                BasicScreen()
+                //BasicScreen()
+
+                // material 3
                 //MaterialScreen()
+
+                // side effects & effect handlers
+                ScrollEffectScreenDemo()
             }
         }
     }
@@ -59,6 +65,9 @@ fun Demo(modifier: Modifier = Modifier) {
 
     // gradle
     //GradleDemo(modifier)
+
+    // side effects & effect handlers
+    // See above: ScrollEffectScreenDemo()
 }
 
 @Preview(showBackground = true)

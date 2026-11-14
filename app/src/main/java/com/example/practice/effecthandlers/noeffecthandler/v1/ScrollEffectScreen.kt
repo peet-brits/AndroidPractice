@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,7 +28,7 @@ fun ScrollEffectScreen(
     val listData by viewModel.list.collectAsStateWithLifecycle()
 
     LaunchedEffect(list) {
-        viewModel.setList(list)
+        viewModel.initialise(list)
     }
 
     Scaffold(
@@ -58,9 +59,12 @@ fun ScrollEffectScreen(
 
 @Composable
 fun ScrollEffectScreenDemo() {
-    ScrollEffectScreen(
-        List(50) { stretch(('A'..'Z').random()) },
-    )
+    val list = remember {
+        List(40) {
+            stretch(('A'..'Z').random())
+        }
+    }
+    ScrollEffectScreen(list)
 }
 
 private fun stretch(char: Char) =

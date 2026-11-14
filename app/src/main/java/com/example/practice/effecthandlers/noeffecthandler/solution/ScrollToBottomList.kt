@@ -46,7 +46,7 @@ fun LazyColumnRoot() {
         snackbarHostState = viewModel.snackbarState,
         lazyListState = viewModel.lazyListState,
         items = List(30) {
-            "Item $it"
+            "Solution $it"
         },
         modifier = Modifier
             .fillMaxSize()

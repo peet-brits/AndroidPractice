@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -16,7 +17,9 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -28,9 +31,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.AndroidUiModes.UI_MODE_NIGHT_YES
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.example.practice.icons.AppIcons
 import com.example.practice.ui.theme.PracticeTheme
 import kotlinx.coroutines.launch
 
@@ -43,9 +46,16 @@ import kotlinx.coroutines.launch
     IME on the content insets will look much better (preferred, demo 2).
     IME on the snack will work if content bottom is 0.dp,
         but then you need to specify the bottom insets elsewhere (demo 3).
+    EDIT: safeDrawing includes IME, navigationBars (bottom) does not.
 
 #3. In most cases you want the scaffold to take care of placement,
     but for advanced layouts you can place it as a separate component (demo 4).
+
+#4. What about a floating action button?
+    While it's possible to create a custom one
+        https://chatgpt.com/c/6b18cab0-7454-83ea-a013-d17561978fea
+    the downside is that I need to manage how these controls interact with each other.
+    Rather just stick to a scaffold (demo 5).
  */
 
 @Composable
@@ -57,7 +67,8 @@ fun SnackBarMixedInsets() {
     //Demo1_WeirdFloating(
     //Demo2_Better(
     //Demo3_SnackPadding(
-    Demo4_NoScaffold(
+    //Demo4_NoScaffold(
+    Demo5_FAB(
         snackBarHostState,
     ) {
         Column(
@@ -115,8 +126,8 @@ private fun Demo2_Better(
     Scaffold(
         modifier = modifier,
         // Both these options work as desired.
-        contentWindowInsets = WindowInsets.safeDrawing
-            .union(WindowInsets.ime),
+        contentWindowInsets = WindowInsets.safeDrawing,
+//            .union(WindowInsets.ime), // I don't need this when I have safeDrawing.
 //        contentWindowInsets = WindowInsets(
 //            left = 50.dp,
 //            top = 200.dp,
@@ -197,14 +208,47 @@ fun DemoSnackBarHost(
         modifier = modifier
             .windowInsetsPadding(
                 WindowInsets.safeDrawing
-                    .union(WindowInsets.ime)
+//                    .union(WindowInsets.ime) // I don't need this when I have safeDrawing.
             )
         //.padding(bottom = 24.dp)
     )
 }
 
-@Preview(showBackground = true)
-@Preview(showBackground = true, backgroundColor = 0, uiMode = UI_MODE_NIGHT_YES)
+@Composable
+private fun Demo5_FAB(
+    snackBarHostState: SnackbarHostState,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    Scaffold(
+        modifier = modifier,
+//        contentWindowInsets = WindowInsets.safeDrawing, // This includes IME.
+        contentWindowInsets = WindowInsets.safeDrawing.only(
+            WindowInsetsSides.Top + WindowInsetsSides.Horizontal
+        )
+            .union(WindowInsets.navigationBars) // This excludes IME.
+            .union(WindowInsets.ime),
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {}
+            ) {
+                Icon(
+                    imageVector = AppIcons.Add,
+                    contentDescription = "Add",
+                )
+            }
+        },
+        snackbarHost = {
+            SnackbarHost(
+                hostState = snackBarHostState,
+            )
+        },
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) { content() }
+    }
+}
+
+@PreviewLightDark
 @Composable
 private fun SnackBarMixedInsetsPreview() {
     PracticeTheme {

@@ -89,7 +89,8 @@ private fun MainScreen(
     )
 
     // The main decider is width, but I'm adding height because a phone in landscape mode doesn't have enough space to show all the icons.
-    val isBigScreen = currentWindowAdaptiveInfoV2().windowSizeClass.isAtLeastBreakpoint(
+    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
+    val isBigScreen = windowSizeClass.isAtLeastBreakpoint(
         widthDpBreakpoint = WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND,
         heightDpBreakpoint = WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND
     )

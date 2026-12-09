@@ -27,6 +27,9 @@ class MainActivity : ComponentActivity() {
                 //ScrollEffectScreenDemo()
                 //LazyColumnRoot()
                 //ScrollEffectImprovedRoot()
+
+                // mixed insets + snack bar
+                //SnackBarMixedInsets()
             }
         }
     }
